@@ -1,0 +1,3 @@
+PyQt5==5.15.11
+# សម្រាប់ Auto Subtitle (Feature ស្រេចចិត្ត) — install បន្ថែម:
+# pip install faster-whisper

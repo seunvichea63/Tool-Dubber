@@ -1,0 +1,328 @@
+﻿
+> def run_preprocess_dataset(
+      trainset_dir, exp_dir, sr, n_p, state, format_output=True, training_mode=None
+  ):
+      sr = sr_dict[sr]
+      os.makedirs("%s/logs/%s" % (now_dir, exp_dir), exist_ok=True)
+      if is_multispeaker_mode(training_mode):
+          prepare_multispeaker_manifest(trainset_dir, exp_dir)
+      log_path = "%s/logs/%s/preprocess.log" % (now_dir, exp_dir)
+      with open(log_path, "w", encoding="utf8"):
+          pass
+      manifest_arg = (
+          ' "%s/logs/%s/multispeaker_manifest.json"' % (now_dir, exp_dir)
+          if is_multispeaker_mode(training_mode)
+          else ""
+      )
+      cmd = '"%s" train/preprocess.py "%s" %s %s "%s/logs/%s" %s %.1f%s' % (
+          config.python_cmd,
+          trainset_dir,
+          sr,
+          n_p,
+          now_dir,
+          exp_dir,
+          config.noparallel,
+          config.preprocess_per,
+          manifest_arg,
+      )
+      extract_start_time = time.time()
+      requested_workers = max(int(n_p), 1)
+      actual_workers = 1 if config.noparallel else requested_workers
+      print(
+          i18n(
+              "æ•°æ®æå–å¼€å§‹ï¼šstart_time=%.6fï¼Œè¯·æ±‚å¹¶è¡Œæ•°=%sï¼Œå®žé™…å¹¶è¡Œæ•°ä¸Šé™=%s"
+          )
+          % (extract_start_time, requested_workers, actual_workers),
+          flush=True,
+      )
+      try:
+          process = start_train_process(state, cmd)
+          yield from wait_train_processes(
+              state, [process], log_path, "æ•°æ®åˆ‡åˆ†", format_output
+          )
+      finally:
+          extract_end_time = time.time()
+          print(
+              i18n("æ•°æ®æå–ç»“æŸï¼šend_time=%.6fï¼Œæ€»è€—æ—¶=%.3fç§’")
+              % (extract_end_time, extract_end_time - extract_start_time),
+              flush=True,
+          )
+      if not train_task_stopped(state):
+          validate_preprocess_outputs(exp_dir)
+  
+  
+  def preprocess_dataset(trainset_dir, exp_dir, sr, n_p, training_mode=None):
+      action, state = begin_train_task("æ•°æ®åˆ‡åˆ†")
+      if action == "busy":
+          yield (
+              format_status(
+                  "æ•°æ®åˆ‡åˆ†",
+                  "ç­‰å¾…ä¸­",
+                  i18n("%sè¿è¡Œä¸­ï¼Œè¯·å…ˆåœæ­¢è¯¥ä»»åŠ¡") % i18n(state["name"]),
+              ),
+              button_update(),
+              button_update(),
+          )
+          return
+      final_info = None
+      try:
+          yield (
+              format_status("æ•°æ®åˆ‡åˆ†", "æ­£åœ¨å¯åŠ¨"),
+              button_update(visible=False),
+              button_update(visible=True),
+          )
+          for info in run_preprocess_dataset(
+              trainset_dir, exp_dir, sr, n_p, state, training_mode=training_mode
+          ):
+              yield info, button_update(visible=False), button_update(visible=True)
+          if train_task_stopped(state):
+              final_info = format_status("æ•°æ®åˆ‡åˆ†", "å·²åœæ­¢")
+      except Exception:
+          final_info = format_status("æ•°æ®åˆ‡åˆ†", "å¤±è´¥", traceback.format_exc())
+      finally:
+> def run_extract_f0_feature(
+      gpus,
+      n_p,
+      f0method,
+      if_f0,
+      exp_dir,
+      version19,
+      gpus_rmvpe,
+      state,
+      format_output=True,
+  ):
+      if f0method not in ("pm", "rmvpe"):
+          raise ValueError(i18n("ä»…æ”¯æŒpmå’ŒrmvpeéŸ³é«˜æå–ç®—æ³•"))
+      log_path = "%s/logs/%s/extract_f0_feature.log" % (now_dir, exp_dir)
+      os.makedirs("%s/logs/%s" % (now_dir, exp_dir), exist_ok=True)
+      validate_preprocess_outputs(exp_dir)
+      with open(log_path, "w", encoding="utf8"):
+          pass
+  
+      if if_f0:
+          processes = []
+          rmvpe_devices = [gpu for gpu in gpus_rmvpe.split("-") if gpu != ""]
+          if f0method == "pm" or (
+              f0method == "rmvpe" and not rmvpe_devices and not config.dml
+          ):
+              cmd = (
+                  '"%s" train/dataset/extract_f0.py cpu "%s/logs/%s" %s %s'
+                  % (config.python_cmd, now_dir, exp_dir, n_p, f0method)
+              )
+              processes.append(start_train_process(state, cmd))
+          elif rmvpe_devices:
+              count = len(rmvpe_devices)
+              for index, gpu in enumerate(rmvpe_devices):
+                  cmd = (
+                      '"%s" train/dataset/extract_f0.py cuda %s %s %s "%s/logs/%s" %s'
+                      % (
+                          config.python_cmd,
+                          count,
+                          index,
+                          gpu,
+                          now_dir,
+                          exp_dir,
+                          config.is_half,
+                      )
+                  )
+                  processes.append(start_train_process(state, cmd))
+          else:
+              cmd = (
+                  '"%s" train/dataset/extract_f0.py dml "%s/logs/%s"'
+                  % (config.python_cmd, now_dir, exp_dir)
+              )
+              processes.append(start_train_process(state, cmd))
+          yield from wait_train_processes(
+              state, processes, log_path, "F0æå–", format_output
+          )
+          if train_task_stopped(state):
+              return
+  
+          with open(log_path, "w", encoding="utf8"):
+              pass
+  
+      feature_gpus = [gpu for gpu in gpus.split("-") if gpu != ""]
+      processes = []
+      if feature_gpus:
+          count = len(feature_gpus)
+          for index, gpu in enumerate(feature_gpus):
+              cmd = (
+                  '"%s" train/dataset/extract_hubert_feature.py %s %s %s %s "%s/logs/%s" %s %s'
+                  % (
+                      config.python_cmd,
+                      config.device,
+                      count,
+                      index,
+                      gpu,
+                      now_dir,
+                      exp_dir,
+                      version19,
+                      config.is_half,
+                  )
+              )
+              processes.append(start_train_process(state, cmd))
+> def run_train_model(
+      exp_dir1,
+      sr2,
+      if_f0_3,
+      spk_id5,
+      save_epoch10,
+      total_epoch11,
+      batch_size12,
+      if_save_latest13,
+      pretrained_G14,
+      pretrained_D15,
+      gpus16,
+      if_cache_gpu17,
+      if_save_every_weights18,
+      version19,
+      state,
+      format_output=True,
+      training_mode=None,
+  ):
+      # ç”Ÿæˆfilelist
+      exp_dir = "%s/logs/%s" % (now_dir, exp_dir1)
+      os.makedirs(exp_dir, exist_ok=True)
+      gt_wavs_dir = "%s/0_gt_wavs" % (exp_dir)
+      feature_dir = (
+          "%s/3_feature256" % (exp_dir)
+          if version19 == "v1"
+          else "%s/3_feature768" % (exp_dir)
+      )
+      if if_f0_3:
+          f0_dir = "%s/2a_f0" % (exp_dir)
+          f0nsf_dir = "%s/2b-f0nsf" % (exp_dir)
+          names = (
+              set([name.split(".")[0] for name in os.listdir(gt_wavs_dir)])
+              & set([name.split(".")[0] for name in os.listdir(feature_dir)])
+              & set([name.split(".")[0] for name in os.listdir(f0_dir)])
+              & set([name.split(".")[0] for name in os.listdir(f0nsf_dir)])
+          )
+      else:
+          names = set([name.split(".")[0] for name in os.listdir(gt_wavs_dir)]) & set(
+              [name.split(".")[0] for name in os.listdir(feature_dir)]
+          )
+      multi = is_multispeaker_mode(training_mode)
+      manifest = load_experiment_manifest(exp_dir) if multi else None
+      manifest_by_key = (
+          {entry["output_key"]: entry for entry in manifest["entries"]}
+          if manifest
+          else {}
+      )
+      if multi:
+          names = {
+              name for name in names
+              if name.rsplit("_", 1)[0] in manifest_by_key
+          }
+      if not names:
+          raise RuntimeError(i18n("æ²¡æœ‰å¯ç”¨äºŽè®­ç»ƒçš„æœ‰æ•ˆéŸ³é¢‘ï¼Œè¯·å…ˆå®Œæˆæ•°æ®åˆ‡åˆ†å’Œç‰¹å¾æå–"))
+      opt = []
+      active_speaker_names = {}
+      for name in sorted(names):
+          entry = manifest_by_key.get(name.rsplit("_", 1)[0]) if multi else None
+          speaker_id = entry["speaker_id"] if entry else int(spk_id5)
+          if multi:
+              speaker_name = entry["speaker_name"]
+              active_speaker_names[speaker_id] = speaker_name
+          repeat = entry["repeat"] if entry else 1
+          if if_f0_3:
+              line = (
+                  "%s/%s.wav|%s/%s.npy|%s/%s.wav.npy|%s/%s.wav.npy|%s"
+                  % (
+                      gt_wavs_dir.replace("\\", "\\\\"),
+                      name,
+                      feature_dir.replace("\\", "\\\\"),
+                      name,
+                      f0_dir.replace("\\", "\\\\"),
+                      name,
+                      f0nsf_dir.replace("\\", "\\\\"),
+                      name,
+                      speaker_id,
+                  )
+              )
+          else:
+              line = (
+> def run_train_index(
+      exp_dir1, version19, state, format_output=True, training_mode=None
+  ):
+      exp_dir = os.path.join(now_dir, "logs", exp_dir1)
+      os.makedirs(exp_dir, exist_ok=True)
+      log_path = os.path.join(exp_dir, "train_index.log")
+      with open(log_path, "w", encoding="utf8"):
+          pass
+      index_mode = (
+          "multi"
+          if is_multispeaker_mode(training_mode)
+          else "single"
+          if training_mode
+          else "auto"
+      )
+      cmd = (
+          '"%s" train/train_index.py "%s" %s "%s" %s %s'
+          % (
+              config.python_cmd,
+              exp_dir1,
+              version19,
+              outside_index_root,
+              config.n_cpu,
+              index_mode,
+          )
+      )
+      process = start_train_process(state, cmd)
+      yield from wait_train_processes(
+          state, [process], log_path, "ç´¢å¼•è®­ç»ƒ", format_output
+      )
+  
+  
+  def train_index(exp_dir1, version19, training_mode=None):
+      action, state = begin_train_task("ç´¢å¼•è®­ç»ƒ")
+      if action == "busy":
+          yield (
+              format_status(
+                  "ç´¢å¼•è®­ç»ƒ",
+                  "ç­‰å¾…ä¸­",
+                  i18n("%sè¿è¡Œä¸­ï¼Œè¯·å…ˆåœæ­¢è¯¥ä»»åŠ¡") % i18n(state["name"]),
+              ),
+              button_update(),
+              button_update(),
+          )
+          return
+      final_info = None
+      try:
+          yield (
+              format_status("ç´¢å¼•è®­ç»ƒ", "æ­£åœ¨å¯åŠ¨"),
+              button_update(visible=False),
+              button_update(visible=True),
+          )
+          for info in run_train_index(exp_dir1, version19, state, True, training_mode):
+              yield info, button_update(visible=False), button_update(visible=True)
+          if train_task_stopped(state):
+              final_info = format_status("ç´¢å¼•è®­ç»ƒ", "å·²åœæ­¢")
+      except Exception:
+          final_info = format_status("ç´¢å¼•è®­ç»ƒ", "å¤±è´¥", traceback.format_exc())
+      finally:
+          finish_train_task(state)
+      if final_info is None:
+          final_info = format_status("ç´¢å¼•è®­ç»ƒ", "å·²å®Œæˆ")
+      yield final_info, button_update(visible=True), button_update(visible=False)
+  
+  
+  def stop_train_index():
+      return stop_train_task("ç´¢å¼•è®­ç»ƒ")
+  
+  # but5.click(train1key, [exp_dir1, sr2, if_f0_3, trainset_dir4, spk_id5, gpus6, np7, f0method8, save_epoch10, total_epoch11, batch_size12, 
+if_save_latest13, pretrained_G14, pretrained_D15, gpus16, if_cache_gpu17], info3)
+  def train1key(
+      exp_dir1,
+      sr2,
+      if_f0_3,
+      trainset_dir4,
+      spk_id5,
+      np7,
+      f0method8,
+      save_epoch10,
+      total_epoch11,
+      batch_size12,
+      if_save_latest13,
+
+

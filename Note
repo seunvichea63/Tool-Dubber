@@ -1,0 +1,42 @@
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& "c:\Dubber AI\venv\Scripts\Activate.ps1")
+
+==================================================
+PUBLIC URL = https://framed-arab-tubes-save.trycloudflare.com
+API KEY    = dubber-secret-2026
+==================================================
+
+import os, threading, time, subprocess, re
+
+!wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O cloudflared
+!chmod +x cloudflared
+
+def run_server():
+    import uvicorn
+    from voxcpm_server import app, get_model
+    get_model()
+    uvicorn.run(app, host="0.0.0.0", port=7860, log_level="info")
+
+t = threading.Thread(target=run_server, daemon=True)
+t.start()
+time.sleep(10)
+print("Local server started")
+
+proc = subprocess.Popen(
+    ["./cloudflared", "tunnel", "--url", "http://127.0.0.1:7860"],
+    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+)
+
+for line in proc.stdout:
+    print(line.strip())
+    m = re.search(r"https://[a-zA-Z0-9\-]+\.trycloudflare\.com", line)
+    if m:
+        url = m.group(0)
+        print("\n" + "="*50)
+        print("PUBLIC URL =", url)
+        print("API KEY    = dubber-secret-2026")
+        print("="*50)
+        print("\nCopy URL នេះទៅ PC:")
+        print(f'$env:VOXCPM_REMOTE_URL = "{url}"')
+        print('$env:VOXCPM_API_KEY = "dubber-secret-2026"')
+        print('$env:VOXCPM_REMOTE = "1"')
+        break

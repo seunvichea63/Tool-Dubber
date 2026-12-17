@@ -1,0 +1,71 @@
+[F0 extraction] Pending: 86
+Loading RMVPE model
+[F0 extraction] Progress: 1/86 | Success: 1 | Skipped: 0 | 0_1.wav
+[F0 extraction] Progress: 8/86 | Success: 8 | Skipped: 0 | 3_12.wav
+[F0 extraction] Progress: 16/86 | Success: 16 | Skipped: 0 | 3_22.wav
+[F0 extraction] Progress: 24/86 | Success: 24 | Skipped: 0 | 3_32.wav
+[F0 extraction] Progress: 32/86 | Success: 32 | Skipped: 0 | 3_42.wav
+[F0 extraction] Progress: 40/86 | Success: 40 | Skipped: 0 | 3_6.wav
+[F0 extraction] Progress: 48/86 | Success: 48 | Skipped: 0 | 4_15.wav
+[F0 extraction] Progress: 56/86 | Success: 56 | Skipped: 0 | 4_23.wav
+[F0 extraction] Progress: 64/86 | Success: 64 | Skipped: 0 | 4_36.wav
+[F0 extraction] Progress: 72/86 | Success: 72 | Skipped: 0 | 4_45.wav
+[F0 extraction] Progress: 80/86 | Success: 80 | Skipped: 0 | 4_7.wav
+[F0 extraction] Progress: 86/86 | Success: 86 | Skipped: 0 | 7_1.wav
+[F0 extraction] Completed | Success: 86 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[HuBERT features][Failed] Model not found: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 2
+Loading RMVPE model
+[F0 extraction] Progress: 1/2 | Success: 1 | Skipped: 0 | 8_0.wav
+[F0 extraction] Progress: 2/2 | Success: 2 | Skipped: 0 | 8_2.wav
+[F0 extraction] Completed | Success: 2 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 2
+Loading RMVPE model
+[F0 extraction] Progress: 1/2 | Success: 1 | Skipped: 0 | 9_0.wav
+[F0 extraction] Progress: 2/2 | Success: 2 | Skipped: 0 | 9_2.wav
+[F0 extraction] Completed | Success: 2 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 1
+Loading RMVPE model
+[F0 extraction] Progress: 1/1 | Success: 1 | Skipped: 0 | 10_1.wav
+[F0 extraction] Completed | Success: 1 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 1
+Loading RMVPE model
+[F0 extraction] Progress: 1/1 | Success: 1 | Skipped: 0 | 11_1.wav
+[F0 extraction] Completed | Success: 1 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 1
+Loading RMVPE model
+[F0 extraction] Progress: 1/1 | Success: 1 | Skipped: 0 | 12_1.wav
+[F0 extraction] Completed | Success: 1 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 1
+Loading RMVPE model
+[F0 extraction] Progress: 1/1 | Success: 1 | Skipped: 0 | 13_1.wav
+[F0 extraction] Completed | Success: 1 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 2
+Loading RMVPE model
+[F0 extraction] Progress: 1/2 | Success: 1 | Skipped: 0 | 14_1.wav
+[F0 extraction] Progress: 2/2 | Success: 2 | Skipped: 0 | 15_1.wav
+[F0 extraction] Completed | Success: 2 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 1
+Loading RMVPE model
+[F0 extraction] Progress: 1/1 | Success: 1 | Skipped: 0 | 16_1.wav
+[F0 extraction] Completed | Success: 1 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 1
+Loading RMVPE model
+[F0 extraction] Progress: 1/1 | Success: 1 | Skipped: 0 | 17_1.wav
+[F0 extraction] Completed | Success: 1 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base
+[F0 extraction] Pending: 2
+Loading RMVPE model
+[F0 extraction] Progress: 1/2 | Success: 1 | Skipped: 0 | 18_1.wav
+[F0 extraction] Progress: 2/2 | Success: 2 | Skipped: 0 | 19_1.wav
+[F0 extraction] Completed | Success: 2 | Skipped: 0 | Failed: 0
+[HuBERT features] Loading model: C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\assets\hubert_base

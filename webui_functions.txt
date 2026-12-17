@@ -1,0 +1,188 @@
+﻿
+> def preprocess_dataset(trainset_dir, exp_dir, sr, n_p, training_mode=None):
+      action, state = begin_train_task("æ•°æ®åˆ‡åˆ†")
+      if action == "busy":
+          yield (
+              format_status(
+                  "æ•°æ®åˆ‡åˆ†",
+                  "ç­‰å¾…ä¸­",
+                  i18n("%sè¿è¡Œä¸­ï¼Œè¯·å…ˆåœæ­¢è¯¥ä»»åŠ¡") % i18n(state["name"]),
+              ),
+              button_update(),
+              button_update(),
+          )
+          return
+      final_info = None
+      try:
+          yield (
+              format_status("æ•°æ®åˆ‡åˆ†", "æ­£åœ¨å¯åŠ¨"),
+              button_update(visible=False),
+              button_update(visible=True),
+          )
+          for info in run_preprocess_dataset(
+              trainset_dir, exp_dir, sr, n_p, state, training_mode=training_mode
+          ):
+              yield info, button_update(visible=False), button_update(visible=True)
+          if train_task_stopped(state):
+              final_info = format_status("æ•°æ®åˆ‡åˆ†", "å·²åœæ­¢")
+      except Exception:
+          final_info = format_status("æ•°æ®åˆ‡åˆ†", "å¤±è´¥", traceback.format_exc())
+      finally:
+          finish_train_task(state)
+      if final_info is None:
+          final_info = format_status("æ•°æ®åˆ‡åˆ†", "å·²å®Œæˆ")
+      yield final_info, button_update(visible=True), button_update(visible=False)
+  
+  
+  def stop_preprocess_dataset():
+      return stop_train_task("æ•°æ®åˆ‡åˆ†")
+  
+  
+  # but2.click(extract_f0,[gpus6,np7,f0method8,if_f0_3,trainset_dir4],[info2])
+  def run_extract_f0_feature(
+      gpus,
+      n_p,
+      f0method,
+      if_f0,
+      exp_dir,
+> def extract_f0_feature(gpus, n_p, f0method, if_f0, exp_dir, version19, gpus_rmvpe):
+      action, state = begin_train_task("ç‰¹å¾æå–")
+      if action == "busy":
+          yield (
+              format_status(
+                  "ç‰¹å¾æå–",
+                  "ç­‰å¾…ä¸­",
+                  i18n("%sè¿è¡Œä¸­ï¼Œè¯·å…ˆåœæ­¢è¯¥ä»»åŠ¡") % i18n(state["name"]),
+              ),
+              button_update(),
+              button_update(),
+          )
+          return
+      final_info = None
+      try:
+          yield (
+              format_status("ç‰¹å¾æå–", "æ­£åœ¨å¯åŠ¨"),
+              button_update(visible=False),
+              button_update(visible=True),
+          )
+          for info in run_extract_f0_feature(
+              gpus, n_p, f0method, if_f0, exp_dir, version19, gpus_rmvpe, state
+          ):
+              yield info, button_update(visible=False), button_update(visible=True)
+          if train_task_stopped(state):
+              final_info = format_status("ç‰¹å¾æå–", "å·²åœæ­¢")
+      except Exception:
+          final_info = format_status("ç‰¹å¾æå–", "å¤±è´¥", traceback.format_exc())
+      finally:
+          finish_train_task(state)
+      if final_info is None:
+          final_info = format_status("ç‰¹å¾æå–", "å·²å®Œæˆ")
+      yield final_info, button_update(visible=True), button_update(visible=False)
+  
+  
+  def stop_extract_f0_feature():
+      return stop_train_task("ç‰¹å¾æå–")
+  
+  def get_pretrained_models(path_str, f0_str, sr2):
+      if_pretrained_generator_exist = os.access(
+          "assets/pretrained%s/%sG%s.pth" % (path_str, f0_str, sr2), os.F_OK
+      )
+      if_pretrained_discriminator_exist = os.access(
+          "assets/pretrained%s/%sD%s.pth" % (path_str, f0_str, sr2), os.F_OK
+      )
+      if not if_pretrained_generator_exist:
+> def click_train(
+      exp_dir1,
+      sr2,
+      if_f0_3,
+      spk_id5,
+      save_epoch10,
+      total_epoch11,
+      batch_size12,
+      if_save_latest13,
+      pretrained_G14,
+      pretrained_D15,
+      gpus16,
+      if_cache_gpu17,
+      if_save_every_weights18,
+      version19,
+      training_mode=None,
+  ):
+      known_models = tuple(weight_names())
+      action, state = begin_train_task("æ¨¡åž‹è®­ç»ƒ")
+      if action == "busy":
+          yield (
+              format_status(
+                  "æ¨¡åž‹è®­ç»ƒ",
+                  "ç­‰å¾…ä¸­",
+                  i18n("%sè¿è¡Œä¸­ï¼Œè¯·å…ˆåœæ­¢è¯¥ä»»åŠ¡") % i18n(state["name"]),
+              ),
+              button_update(),
+              button_update(),
+              button_update(),
+          )
+          return
+      final_info = None
+      try:
+          yield (
+              format_status("æ¨¡åž‹è®­ç»ƒ", "æ­£åœ¨å¯åŠ¨"),
+              button_update(visible=False),
+              button_update(visible=True),
+              button_update(),
+          )
+          for info in run_train_model(
+              exp_dir1,
+              sr2,
+              if_f0_3,
+              spk_id5,
+              save_epoch10,
+              total_epoch11,
+> def train_index(exp_dir1, version19, training_mode=None):
+      action, state = begin_train_task("ç´¢å¼•è®­ç»ƒ")
+      if action == "busy":
+          yield (
+              format_status(
+                  "ç´¢å¼•è®­ç»ƒ",
+                  "ç­‰å¾…ä¸­",
+                  i18n("%sè¿è¡Œä¸­ï¼Œè¯·å…ˆåœæ­¢è¯¥ä»»åŠ¡") % i18n(state["name"]),
+              ),
+              button_update(),
+              button_update(),
+          )
+          return
+      final_info = None
+      try:
+          yield (
+              format_status("ç´¢å¼•è®­ç»ƒ", "æ­£åœ¨å¯åŠ¨"),
+              button_update(visible=False),
+              button_update(visible=True),
+          )
+          for info in run_train_index(exp_dir1, version19, state, True, training_mode):
+              yield info, button_update(visible=False), button_update(visible=True)
+          if train_task_stopped(state):
+              final_info = format_status("ç´¢å¼•è®­ç»ƒ", "å·²åœæ­¢")
+      except Exception:
+          final_info = format_status("ç´¢å¼•è®­ç»ƒ", "å¤±è´¥", traceback.format_exc())
+      finally:
+          finish_train_task(state)
+      if final_info is None:
+          final_info = format_status("ç´¢å¼•è®­ç»ƒ", "å·²å®Œæˆ")
+      yield final_info, button_update(visible=True), button_update(visible=False)
+  
+  
+  def stop_train_index():
+      return stop_train_task("ç´¢å¼•è®­ç»ƒ")
+  
+  # but5.click(train1key, [exp_dir1, sr2, if_f0_3, trainset_dir4, spk_id5, gpus6, np7, f0method8, save_epoch10, total_epoch11, batch_size12, 
+if_save_latest13, pretrained_G14, pretrained_D15, gpus16, if_cache_gpu17], info3)
+  def train1key(
+      exp_dir1,
+      sr2,
+      if_f0_3,
+      trainset_dir4,
+      spk_id5,
+      np7,
+      f0method8,
+      save_epoch10,
+
+

@@ -1,0 +1,31 @@
+﻿
+          )
+          f.write("\n")
+>     if gpus16:
+          cmd = (
+              '"%s" train/train.py -e "%s" -sr %s -f0 %s -bs %s -g %s -te %s -se %s %s %s -l %s -c %s -sw %s -v %s'
+              % (
+                  config.python_cmd,
+                  exp_dir1,
+                  sr2,
+                  1 if if_f0_3 else 0,
+                  batch_size12,
+                  gpus16,
+                  total_epoch11,
+                  save_epoch10,
+                  "-pg %s" % pretrained_G14 if pretrained_G14 != "" else "",
+                  "-pd %s" % pretrained_D15 if pretrained_D15 != "" else "",
+                  1 if if_save_latest13 == i18n("æ˜¯") else 0,
+                  1 if if_cache_gpu17 == i18n("æ˜¯") else 0,
+                  1 if if_save_every_weights18 == i18n("æ˜¯") else 0,
+                  version19,
+              )
+          )
+      else:
+          cmd = (
+              '"%s" train/train.py -e "%s" -sr %s -f0 %s -bs %s -te %s -se %s %s %s -l %s -c %s -sw %s -v %s'
+              % (
+                  config.python_cmd,
+                  exp_dir1,
+
+

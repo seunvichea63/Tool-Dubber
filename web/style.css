@@ -1,0 +1,595 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    /* មេពណ៌ប្រផេះងងឹត (Dark Blue-Gray) */
+    --bg-color: #1a1c23; 
+    --shadow-light: #252832;
+    --shadow-dark: #0f1014;
+    --text-main: #8a92a6;
+    --text-title: #ffffff;
+    
+    /* ពណ៌ Gradient លេចធ្លោ (Neon) */
+    --gradient-1: linear-gradient(135deg, #ff007a, #7a00ff);
+    --gradient-2: linear-gradient(135deg, #00f2fe, #4facfe);
+}
+/* ==================== Light Mode Variables ==================== */
+[data-theme="light"] {
+    --bg-color: #e6e9ef;      /* ពណ៌ផ្ទៃស/ប្រផេះស្រាល */
+    --shadow-light: #ffffff;  /* ស្រមោលពន្លឺពណ៌ស */
+    --shadow-dark: #c8d0e7;   /* ស្រមោលងងឹតពណ៌ប្រផេះ */
+    --text-main: #6b7280;     /* អក្សរធម្មតាពណ៌ប្រផេះចាស់ */
+    --text-title: #111827;    /* ចំណងជើងពណ៌ខ្មៅ */
+}
+
+/* បន្ថែម Effect ដើម្បីឱ្យការប្តូរពណ៌មានភាពរលូន (Smooth Transition) */
+body, .neu-card, .sidebar-icon, .neu-btn, .neu-input, .track-content {
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    padding: 20px;
+    gap: 20px;
+}
+/* រៀបចំ Container ធំឱ្យបញ្ឈរវិញ (Top Menu លើ, ផ្ទាំងកណ្តាលនៅក្រោម) */
+body {
+    display: flex;
+    flex-direction: column; /* ប្តូរពី row មក column */
+    height: 100vh;
+    overflow: hidden;
+}
+        /* -------------------------------------- */
+        /* Neumorphism Liquid Effect សម្រាប់ Menu */
+        /* -------------------------------------- */
+        
+        .nav-items-container {
+            display: flex; 
+            gap: 8px; 
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: 15px; /* រាងមូលរលោងដូចតំណក់ទឹក */
+            font-size: 14px;
+            background: transparent;
+            /* ធ្វើឱ្យចលនាយឺតរលូនដូចទឹក (Fluid Easing) */
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+        }
+
+        /* ១. ពេលយកម៉ៅដាក់ពីលើ (អណ្តែតឡើងលើផ្ទៃទឹកតិចៗ) */
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+            /* ស្រមោល Neumorphism លោតចេញក្រៅ */
+            box-shadow: 
+                -4px -4px 10px rgba(255, 255, 255, 0.05),
+                4px 4px 10px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ២. ពេលចុច (លិចចូលទៅក្នុងផ្ទៃទឹកអាយផេត / Inset Liquid Press) */
+        .nav-item:active {
+            transform: translateY(0); /* ត្រឡប់មកកម្ពស់ដើមវិញ */
+            /* Inset Shadow ធ្វើឱ្យមើលទៅដូចផតលិចចូលទៅក្នុងជែល */
+            box-shadow: 
+                inset -4px -4px 10px rgba(255, 255, 255, 0.05),
+                inset 4px 4px 10px rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+
+        /* -------------------------------------- */
+        /* Neumorphism សម្រាប់ប៊ូតុង Export (ពណ៌ខៀវទឹកសមុទ្រ) */
+        /* -------------------------------------- */
+        .btn-export {
+            padding: 10px 22px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            /* ស្រមោល Neumorphism ដើម */
+            box-shadow: 
+                -3px -3px 8px rgba(255, 255, 255, 0.1),
+                3px 3px 8px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px);
+            /* ស្រមោលកើនឡើងពេលអណ្តែត */
+            box-shadow: 
+                -5px -5px 12px rgba(255, 255, 255, 0.15),
+                5px 5px 12px rgba(0, 0, 0, 0.5),
+                0 5px 15px rgba(0,242,254,0.4);
+        }
+
+        /* ពេលចុច Export លិចចូលដូចប៉ះទឹក */
+        .btn-export:active {
+            transform: translateY(1px) scale(0.96);
+            /* ប្តូរស្រមោលទៅខាងក្នុង (Inset) ភ្លាមៗ */
+            box-shadow: 
+                inset -4px -4px 10px rgba(255, 255, 255, 0.4),
+                inset 4px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+/* ទម្រង់ Menu ខាងលើថ្មី */
+.top-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 80px;
+    padding: 10px 30px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.nav-items {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.nav-item .icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+/* រៀបចំតំបន់កណ្តាល (Media, Video, AI) ឱ្យនៅរៀងគ្នា */
+.main-workspace {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+    flex: 1; /* ទាញទំហំដែលនៅសល់ */
+}
+/* ==================== Neumorphism គោល ==================== */
+.neu-card {
+    background: var(--bg-color);
+    border-radius: 20px;
+    box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+    padding: 20px;
+    display: flex; flex-direction: column;
+}
+
+.neu-btn {
+    background: var(--bg-color); color: var(--text-title);
+    border: none; border-radius: 12px; padding: 12px; font-weight: 500; cursor: pointer;
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    transition: all 0.2s ease-in-out; text-align: center;
+}
+.neu-btn:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+
+.btn-gradient {
+    background: var(--gradient-1); color: white; border: none; border-radius: 12px; padding: 12px;
+    cursor: pointer; font-weight: 600; box-shadow: 0 8px 15px rgba(255, 0, 122, 0.3); text-align: center;
+}
+
+.neu-input {
+    background: var(--bg-color); border: none; border-radius: 12px; padding: 15px; color: var(--text-title);
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+    outline: none; width: 100%; resize: none;
+}
+
+/* ==================== រចនាសម្ព័ន្ធប្លង់ (Layout) ==================== */
+
+/* 1. Sidebar */
+.sidebar {
+    width: 100px; align-items: center; justify-content: flex-start; gap: 20px;
+}
+.sidebar-icon {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--text-main); font-size: 12px; cursor: pointer;
+    width: 70px; height: 70px; justify-content: center; border-radius: 15px;
+    transition: all 0.3s ease;
+}
+.sidebar-icon.active {
+    color: var(--text-title);
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+}
+.sidebar-icon i { font-size: 22px; font-style: normal; }
+
+/* 2. Main Area (ស្តាំ) */
+.main-layout { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.top-workspace { display: flex; gap: 20px; height: 55%; }
+
+/* ប្រអប់ទាំង ៣ ខាងលើ */
+.media-panel { flex: 1; min-width: 250px; }
+.player-panel { 
+    flex: 2; align-items: center; justify-content: center;
+    /* ធ្វើឱ្យប្រអប់ Player លឹបចូលក្នុង ដើម្បីមើលទៅដូចកញ្ចក់វីដេអូ */
+    box-shadow: inset 8px 8px 16px var(--shadow-dark), inset -8px -8px 16px var(--shadow-light);
+}
+.ai-input {
+    width: 100%;
+    height: 200px;
+    padding: 15px;
+    border-radius: 15px;
+    border: none;
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), 
+                inset -5px -5px 10px var(--shadow-light);
+    background: var(--bg-color);
+    color: var(--text-title);
+    
+    /* កំណត់ឱ្យទាញបានទាំងបញ្ឈរ និងផ្ដេក */
+    resize: both; 
+    
+    /* សំខាន់៖ ដើម្បីកុំឱ្យការទាញទៅឆ្វេងធ្វើឱ្យខូច Layout ទាំងមូល */
+    overflow: auto;
+    max-width: 100%; /* កំណត់កុំឱ្យវាទាញធំជាងប្រអប់មេ */
+    
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* ប៊ូតុង Generate ឱ្យពេញទំហំ */
+.btn-gradient {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: var(--gradient-1); /* ពណ៌ Gradient របស់អ្នក */
+    color: white;
+    box-shadow: 0 8px 15px rgba(255, 0, 122, 0.3);
+}
+
+/* 3. Timeline ខាងក្រោម */
+.timeline-panel { flex: 1; }
+
+.timeline-header {
+    display: flex; justify-content: space-between; padding-bottom: 15px; margin-bottom: 15px;
+    border-bottom: 1px solid var(--shadow-dark); color: var(--text-main); font-size: 14px;
+}
+.timeline-tracks { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; padding-right: 5px; }
+.track-row { display: flex; height: 45px; gap: 15px; align-items: center; }
+.track-controls { width: 100px; display: flex; gap: 15px; color: var(--text-main); font-size: 16px; }
+
+/* ប្រអប់ដាក់វីដេអូ (Track Background លឹបចូល) */
+.track-content {
+    flex: 1; position: relative; height: 100%; border-radius: 12px;
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    display: flex; align-items: center; overflow: hidden;
+}
+
+/* ដុំ Media (វីដេអូ/សំឡេង/អក្សរ) ផុសឡើងមានពន្លឺ Neon */
+.clip {
+    position: absolute; height: 75%; border-radius: 8px; display: flex; align-items: center; padding: 0 10px;
+    color: white; font-size: 12px; font-weight: 500; cursor: grab; top: 12.5%;
+}
+.clip.grad-1 { background: var(--gradient-1); box-shadow: 0 4px 10px rgba(255,0,122,0.4); }
+.clip.grad-2 { background: var(--gradient-2); box-shadow: 0 4px 10px rgba(0,242,254,0.4); }
+.clip.dark-clip { background: #2a2d3a; border: 1px solid #3f4458; box-shadow: 2px 2px 5px var(--shadow-dark); }
+body {
+    background-color: #1a1c29; /* ពណ៌ Background ដើមរបស់អ្នក */
+    color: #fff;
+    padding: 20px;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.neu-panel {
+    background: #1a1c29;
+    box-shadow: 8px 8px 16px #12141d, -8px -8px 16px #222435;
+}
+
+.neu-input {
+    background: #1a1c29;
+    box-shadow: inset 5px 5px 10px #12141d, inset -5px -5px 10px #222435;
+    color: #fff;
+}
+/* =========================================
+   កូដសម្រាប់ Light Mode (ពណ៌ភ្លឺស្រទន់)
+   ========================================= */
+body.light-mode {
+    background-color: #e0e5ec !important;
+    color: #333 !important;
+}
+
+/* ប្តូរពណ៌ប្រអប់ និងស្រមោលនៅពេលបើក Light Mode */
+body.light-mode .neu-panel {
+    background: #e0e5ec !important;
+    box-shadow: 9px 9px 16px rgba(163, 177, 198, 0.6), 
+               -9px -9px 16px rgba(255, 255, 255, 0.5) !important;
+    color: #333 !important;
+}
+
+body.light-mode .neu-input {
+    background: #e0e5ec !important;
+    box-shadow: inset 6px 6px 10px 0 rgba(163, 177, 198, 0.7), 
+                inset -6px -6px 10px 0 rgba(255, 255, 255, 0.8) !important;
+    color: #333 !important;
+}
+
+/* ប្តូរពណ៌អក្សរផ្សេងៗ */
+body.light-mode .nav-item, 
+body.light-mode p, 
+body.light-mode span, 
+body.light-mode h3 {
+    color: #444 !important;
+}
+/* CSS សម្រាប់ Timeline ថ្មី */
+.timeline-wrapper {
+    background: #1e1e2f;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+.tool-btn {
+    background: #33334d;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.tool-btn:hover { background: #4a4a6a; }
+.timeline-tracks-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+    padding-bottom: 10px;
+}
+.track-row {
+    display: flex;
+    align-items: center;
+    background: #2a2a40;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    min-height: 70px;
+}
+.track-label {
+    width: 150px;
+    padding: 10px;
+    background: #232336;
+    font-size: 12px;
+    font-weight: bold;
+    border-right: 2px solid #1e1e2f;
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+.track-content {
+    flex-grow: 1;
+    position: relative;
+    min-width: 800px; /* ប្រវែង Timeline ដើម */
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    gap: 5px;
+}
+.clip-block {
+    height: 80%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+    cursor: grab;
+    user-select: none;
+}
+.clip-block:active { cursor: grabbing; }
+.video-clip { background: linear-gradient(90deg, #ff416c, #ff4b2b); min-width: 200px;}
+.ai-audio-clip { background: linear-gradient(90deg, #00c6ff, #0072ff); min-width: 150px; }
+.waveform-container { padding: 0; }
+/* កែប្រែ Track ឱ្យតម្រៀបជាជួរដេក និងអូសរលូន */
+.track-content {
+    display: flex;
+    flex-direction: row; /* ឱ្យ Block រត់ជាជួរដេក */
+    align-items: center;
+    gap: 4px; /* ចន្លោះប្រហោងរវាង Block នីមួយៗ */
+    width: 100%;
+    min-width: 800px;
+    height: 70px;
+    padding: 5px;
+    background: #232336;
+    border-radius: 6px;
+}
+
+/* Effect ពេលកំពុងចាប់អូស (Ghost) */
+.sortable-ghost {
+    opacity: 0.4;
+    background: #33334d !important;
+    border: 2px dashed #00c6ff;
+    transform: scale(0.95);
+}
+
+/* រចនាប័ទ្ម AI Audio Block ឱ្យឡូយ */
+.ai-audio-clip { 
+    background: linear-gradient(90deg, #00c6ff, #0072ff); 
+    min-width: 150px; 
+    border-radius: 6px;
+    color: white;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 198, 255, 0.3);
+    cursor: grab;
+    transition: all 0.2s ease;
+}
+.ai-audio-clip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 198, 255, 0.5);
+}
+.ai-audio-clip:active { cursor: grabbing; }
+/* ១. បំបាត់ចន្លោះទទេ (Red Space) ឱ្យវាជាប់គ្នា */
+.pro-timeline-wrapper {
+    background: #181921;
+    border-radius: 8px;
+    border: 1px solid #2a2b36;
+    display: flex;
+    flex-direction: column;
+    margin-top: 5px; /* កែពី 20px មក 5px ដើម្បីឱ្យវាស្អិតជាប់កញ្ចក់វីដេអូ */
+    font-family: Arial, sans-serif;
+    color: #a0a0a5;
+    overflow: hidden;
+}
+
+/* ២. បន្ថែមមុខងារ Scroll ទៅស្តាំឥតព្រំដែន */
+.track-area {
+            flex-grow: 1;
+            position: relative;
+            background: #1c1d26;
+            /* 👈 ថែម ២ បន្ទាត់នេះ */
+            min-height: 100%;
+            height: fit-content;
+        }
+
+        .track-area-content {
+            min-width: 6000px;
+            position: relative;
+            /* 👈 ថែម ១ បន្ទាត់នេះ ដើម្បីឱ្យកូនប្រអប់លាតពេញប្រអប់មេ */
+            min-height: 100%;
+        }
+.timeline-toolbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: #1e1f29;
+    border-bottom: 1px solid #2a2b36;
+}
+
+.tool-icon {
+    background: #2a2b36;
+    border: none;
+    color: white;
+    padding: 6px;
+    border-radius: 4px;
+    margin: 0 3px;
+    cursor: pointer;
+}
+.pro-timeline-main {
+            display: flex;
+            flex: 1;
+            position: relative;
+            overflow: auto; /* បើកមុខងារ Scroll ចុះក្រោម */
+            min-height: 0; /* 👉 បន្ថែមបន្ទាត់នេះ ដើម្បីបង្ខំឱ្យវាចេញ Scroll បញ្ឈរ */
+        }
+.track-sidebar {
+            width: 120px;
+            background: #181921;
+            border-right: 1px solid #2a2b36;
+            flex-shrink: 0;
+            z-index: 50;
+            position: sticky;
+            left: 0;
+            /* 👈 ថែម ២ បន្ទាត់នេះដើម្បីឱ្យពណ៌ និងបន្ទាត់គែមលាតដល់ក្រោម */
+            min-height: 100%;
+            height: fit-content; 
+        }
+.ruler-spacer { height: 30px; border-bottom: 1px solid #2a2b36; }
+.track-name {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #2a2b36;
+}
+.time-ruler {
+    height: 30px;
+    border-bottom: 1px solid #2a2b36;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 2px;
+    position: relative;
+}
+.time-ruler span {
+    position: absolute;
+    font-size: 10px;
+    color: #666;
+}
+.time-ruler span:nth-child(1) { left: 50px; }
+.time-ruler span:nth-child(2) { left: 250px; }
+.time-ruler span:nth-child(3) { left: 450px; }
+.time-ruler span:nth-child(4) { left: 650px; }
+.pro-track {
+    height: 60px;
+    border-bottom: 1px solid #2a2b36;
+    position: relative;
+}
+.clip-block {
+    position: absolute; /* សំខាន់បំផុត ធ្វើឱ្យវាអណ្តែត និងអូសបាន */
+    height: 40px;
+    top: 10px;
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.clip-block:active { cursor: grabbing; }
+/* កែប្រែ Playhead ឱ្យមានក្បាលពណ៌ក្រហម (ដូចរូបភាព) */
+        .playhead {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: #ff5252;
+            z-index: 40;
+            left: 0px; 
+            pointer-events: none;
+        }
+        .playhead::before {
+            content: '';
+            position: absolute;
+            top: -4px; left: -4px;
+            width: 10px; height: 10px;
+            background: #ff5252;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(45deg); /* បង្កើតជារាងតំណក់ទឹកបញ្ច្រាស */
+        }
+
+        /* បន្ថែមគំនូសម៉ោង (Tick marks) ទៅឱ្យ Ruler */
+        .time-ruler {
+            height: 30px;
+            border-bottom: 1px solid #2a2b36;
+            position: relative;
+            cursor: pointer;
+            background-color: #181921;
+            /* គូរគំនូសបញ្ឈររៀងរាល់ ៣០ ភីកសែល (១ វិនាទី) */
+            background-image: repeating-linear-gradient(to right, transparent, transparent 29px, #444 29px, #444 30px);
+        }

@@ -1,0 +1,418 @@
+[Data slicing] Started
+[Data slicing] Pending: 9 | Processes: 4
+[Data slicing] Progress: 1/9 | 0000.wav
+[Data slicing] Progress: 3/9 | 0002.wav
+[Data slicing] Progress: 2/9 | 0001.wav
+[Data slicing] Progress: 7/9 | 0006.wav
+[Data slicing] Worker completed | Success: 2 | Failed: 0
+[Data slicing] Progress: 6/9 | 0005.wav
+[Data slicing] Worker completed | Success: 2 | Failed: 0
+[Data slicing] Progress: 4/9 | 0003.wav
+[Data slicing] Progress: 8/9 | 0007.wav
+[Data slicing] Worker completed | Success: 2 | Failed: 0
+[Data slicing] Progress: 5/9 | 0004.wav
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 2 | Failed: 1
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 10 | Processes: 4
+[Data slicing] Progress: 1/10 | 0000.wav
+[Data slicing] Progress: 2/10 | 0001.wav
+[Data slicing] Progress: 3/10 | 0002.wav
+[Data slicing] Progress: 7/10 | 0006.wav
+[Data slicing] Worker completed | Success: 2 | Failed: 0
+[Data slicing] Progress: 6/10 | 0005.wav
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 2 | Failed: 1
+[Data slicing] Progress: 4/10 | 0003.wav
+[Data slicing] Progress: 8/10 | 0007.wav
+[Data slicing] Worker completed | Success: 2 | Failed: 0
+[Data slicing] Progress: 5/10 | 0004.wav
+[Data slicing] Progress: 9/10 | 0008.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 11 | Processes: 4
+[Data slicing] Progress: 1/11 | 0000.wav
+[Data slicing] Progress: 2/11 | 0001.wav
+[Data slicing] Progress: 3/11 | 0002.wav
+[Data slicing] Progress: 7/11 | 0006.wav
+[Data slicing] Progress: 6/11 | 0005.wav
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 2 | Failed: 1
+[Data slicing] Progress: 10/11 | 0009.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Progress: 4/11 | 0003.wav
+[Data slicing] Progress: 8/11 | 0007.wav
+[Data slicing] Worker completed | Success: 2 | Failed: 0
+[Data slicing] Progress: 5/11 | 0004.wav
+[Data slicing] Progress: 9/11 | 0008.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 12 | Processes: 4
+[Data slicing] Progress: 1/12 | 0000.wav
+[Data slicing] Progress: 3/12 | 0002.wav
+[Data slicing] Progress: 2/12 | 0001.wav
+[Data slicing] Progress: 7/12 | 0006.wav
+[Data slicing] Progress: 6/12 | 0005.wav
+[Data slicing] Progress: 11/12 | 0010.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Progress: 10/12 | 0009.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Progress: 4/12 | 0003.wav
+[Data slicing] Progress: 5/12 | 0004.wav
+[Data slicing] Progress: 8/12 | 0007.wav
+[Data slicing] Progress: 9/12 | 0008.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 2 | Failed: 1
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 13 | Processes: 4
+[Data slicing] Progress: 1/13 | 0000.wav
+[Data slicing] Progress: 2/13 | 0001.wav
+[Data slicing] Progress: 6/13 | 0005.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Progress: 10/13 | 0009.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Progress: 4/13 | 0003.wav
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 3 | Failed: 1
+[Data slicing] Progress: 8/13 | 0007.wav
+[Data slicing] Progress: 12/13 | 0011.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 14 | Processes: 4
+[Data slicing] Progress: 2/14 | 0001.wav
+[Data slicing] Progress: 1/14 | 0000.wav
+[Data slicing] Progress: 6/14 | 0005.wav
+[Data slicing] Progress: 10/14 | 0009.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 3 | Failed: 1
+[Data slicing] Progress: 4/14 | 0003.wav
+[Data slicing] Progress: 8/14 | 0007.wav
+[Data slicing] Progress: 12/14 | 0011.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 15 | Processes: 4
+[Data slicing] Progress: 1/15 | 0000.wav
+[Data slicing] Progress: 2/15 | 0001.wav
+[Data slicing] Progress: 6/15 | 0005.wav
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 3 | Failed: 1
+[Data slicing] Progress: 10/15 | 0009.wav
+[Data slicing] Progress: 14/15 | 0013.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Progress: 4/15 | 0003.wav
+[Data slicing] Progress: 8/15 | 0007.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Progress: 12/15 | 0011.wav
+[Data slicing] Worker completed | Success: 3 | Failed: 0
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 17 | Processes: 4
+[Data slicing] Progress: 1/17 | 0000.wav
+[Data slicing] Progress: 2/17 | 0001.wav
+[Data slicing] Progress: 6/17 | 0005.wav
+[Data slicing] Progress: 10/17 | 0009.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Progress: 14/17 | 0013.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Progress: 4/17 | 0003.wav
+[Data slicing] Progress: 8/17 | 0007.wav
+[Data slicing] Progress: 12/17 | 0011.wav
+[Data slicing] Progress: 16/17 | 0015.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 4 | Failed: 1
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 18 | Processes: 4
+[Data slicing] Progress: 2/18 | 0001.wav
+[Data slicing] Progress: 1/18 | 0000.wav
+[Data slicing] Progress: 6/18 | 0005.wav
+[Data slicing] Progress: 10/18 | 0009.wav
+[Data slicing] Progress: 4/18 | 0003.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Progress: 14/18 | 0013.wav
+[Data slicing] Progress: 8/18 | 0007.wav
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 4 | Failed: 1
+[Data slicing] Progress: 12/18 | 0011.wav
+[Data slicing] Progress: 16/18 | 0015.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Worker completed | Success: 5 | Failed: 0
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 19 | Processes: 4
+[Data slicing] Progress: 2/19 | 0001.wav
+[Data slicing] Progress: 1/19 | 0000.wav
+[Data slicing] Progress: 6/19 | 0005.wav
+[Data slicing] Progress: 10/19 | 0009.wav
+[Data slicing] Progress: 14/19 | 0013.wav
+[Data slicing] Progress: 4/19 | 0003.wav
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 4 | Failed: 1
+[Data slicing] Progress: 18/19 | 0017.wav
+[Data slicing] Worker completed | Success: 5 | Failed: 0
+[Data slicing] Progress: 8/19 | 0007.wav
+[Data slicing] Progress: 12/19 | 0011.wav
+[Data slicing] Progress: 16/19 | 0015.wav
+[Data slicing] Worker completed | Success: 4 | Failed: 0
+[Data slicing] Worker completed | Success: 5 | Failed: 0
+[Data slicing] Completed
+[Data slicing] Started
+[Data slicing] Pending: 21 | Processes: 4
+[Data slicing] Progress: 2/21 | 0001.wav
+[Data slicing] Progress: 1/21 | 0000.wav
+[Data slicing] Progress: 6/21 | 0005.wav
+[Data slicing] Progress: 10/21 | 0009.wav
+[Data slicing] Progress: 14/21 | 0013.wav
+[Data slicing] Progress: 18/21 | 0017.wav
+[Data slicing] Worker completed | Success: 5 | Failed: 0
+[Data slicing] Worker completed | Success: 5 | Failed: 0
+[Data slicing] Progress: 4/21 | 0003.wav
+[Data slicing] Progress: 8/21 | 0007.wav
+[Data slicing] Progress: 12/21 | 0011.wav
+[Data slicing] Progress: 16/21 | 0015.wav
+[Data slicing] Progress: 20/21 | 0019.wav
+[Data slicing] Worker completed | Success: 5 | Failed: 0
+[Data slicing][Failed] C:\Video studio AI\datasets\manual\Male/clone_meta.json
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 333, in load_audio
+    return _load_audio_ffmpeg(file, sr, force_mono)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 148, in _load_audio_ffmpeg
+    .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\.venv\Lib\site-packages\ffmpeg\_run.py", line 325, in run
+    raise Error('ffmpeg', out, err)
+ffmpeg._run.Error: ffmpeg error (see stderr output for detail)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\train\preprocess.py", line 90, in pipeline
+    audio = load_audio(path, self.sr)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Video studio AI\Retrieval-based-Voice-Conversion-WebUI-main\infer\audio.py", line 335, in load_audio
+    raise RuntimeError("Failed to load audio: %s" % error) from error
+RuntimeError: Failed to load audio: ffmpeg error (see stderr output for detail)
+
+[Data slicing] Worker completed | Success: 5 | Failed: 1
+[Data slicing] Completed
